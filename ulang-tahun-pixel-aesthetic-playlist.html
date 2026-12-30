@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untuk Kamu 💌</title>
+<script>
+/* ========== UBAH DI SINI SAJA ========== */
+const DATA = {
+  fotoUtama: "foto0.jpg",
+  foto: ["foto1.jpg", "foto2.jpg", "foto3.jpg", "foto4.jpg", "foto5.jpg", "foto6.jpg"],
+  // Foto khusus yang tampil di halaman musik
+  fotoMusik: "foto-musik.jpg",
+
+  // Foto di bagian rahasia dan foto kejutan setelah kue dipencet
+  fotoRahasia: "foto-bareng.jpg",
+  fotoKejutan: "foto-kejutan.jpg",
+
+  // Playlist: setiap lagu punya file audio dan thumbnail sendiri
+  playlist: [
+    { judul: "Until i if found you", artis: "Stephen Sanchez", file: "musik1.mp3", cover: "cover1.jpg" },
+    { judul: "Semua Aku Dirayakan", artis: "Nadin Amizah", file: "musik2.mp3", cover: "cover2.jpg" },
+    { judul: "What If I Call", artis: "Alex Crichton", file: "musik3.mp3", cover: "cover3.jpg" }
+  ],
+  tanya: "Siap? Ada satu harapan kecil buat kamu.",
+  jawabTidak: ["Yakin nggak mau?", "Ayolah, sebentar aja 🥺", "Pencet OK dong!"],
+  surat: `Untuk orang favoritku,
+
+happy birthday, pretty!! 🥳💗
+
+semoga di umur yang baru ini banyak hal baik dateng ke kamu, semua yang kamu mau bisa tercapai, dan bahagianya selalu lebih banyak dari sedihnya. jangan lupa jaga diri dan jangan terlalu keras sama diri sendiri yaa.
+
+makasih udah hadir di hidup aku, semoga kita masih punya banyak cerita buat dilewatin bareng. stay pretty, stay happy, and jangan pernah bosen sama aku. after all, you're my favorite person. 🤍d
+
+Dari: cwo kesayanganmu`,
+  kata: ["baik", "manis", "lucu", "hangat", "hebat", "cantik", "sabar", "punyaku"],
+  penutup: "Tiup lilinnya, ucapkan harapanmu ✨"
+};
+/* ======================================= */
+</script>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;overflow:hidden;background:radial-gradient(circle at 15% 10%,#fff9f5,#f8dce8 58%,#eadcf0);color:#63334b;font:20px VT323,monospace;text-align:center}
+body:before{content:"✧･ﾟ: *✧･ﾟ:*  ♡  *:･ﾟ✧*:･ﾟ✧";position:fixed;top:10px;left:0;width:100%;font-size:14px;letter-spacing:3px;color:#b66d8b;opacity:.8;pointer-events:none}
+.layar{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.layar.aktif{display:flex}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.tombol{background:#fff0f5;border:2px solid #b66d8b;box-shadow:3px 3px #b66d8b;padding:5px 26px;border-radius:9px}
+.jendela{width:min(90vw,410px);max-height:88vh;overflow:auto;background:linear-gradient(145deg,#fffaf6,#fff0f5);border:3px solid #b66d8b;border-top-width:22px;border-radius:14px;padding:20px;box-shadow:7px 7px 0 #e3b4c6,0 12px 30px #75435a22}
+#amplop{font-size:120px;animation:naik 1.4s ease-in-out infinite}
+@keyframes naik{50%{transform:translateY(-14px)}}
+.bunga{position:fixed;font-size:90px;z-index:9;pointer-events:none;animation:mekar 2.4s both}
+@keyframes mekar{0%{transform:scale(0)}30%,70%{transform:scale(1.2) rotate(40deg)}100%{transform:scale(0)}}
+#bar{width:100%;height:30px;border:3px solid #6b1426;padding:3px}
+#isi{height:100%;width:0;background:repeating-linear-gradient(90deg,#6b1426 0 14px,transparent 14px 18px);transition:width 2s steps(10)}
+#taman{background:linear-gradient(#9fd6ea 0 68%,#a8dc7c 68%)}
+.pohon{position:absolute;bottom:26%;width:90px;height:190px;background:#4f9a5c;clip-path:polygon(50% 0,70% 22%,60% 22%,85% 50%,70% 50%,100% 82%,0 82%,30% 50%,15% 50%,40% 22%,30% 22%)}
+#ikon{display:grid;grid-template-columns:1fr 1fr;gap:20px;z-index:1}
+#ikon button{font-size:64px;animation:naik 2s ease-in-out infinite;filter:drop-shadow(3px 4px 0 #e4a9c0)}
+#ikon span{display:block;font-size:22px;background:#fff5f8;border:2px solid #b66d8b;border-radius:9px;padding:2px 8px}
+.balon{position:absolute;bottom:-60px;font-size:40px;animation:terbang 9s linear infinite}
+@keyframes terbang{to{transform:translateY(-115vh)}}
+dialog{margin:auto;max-height:88vh;font:inherit;color:inherit;text-align:center}
+dialog::backdrop{background:#0006}
+#teks{font:16px/1.7 "Courier Prime",monospace;white-space:pre-wrap;text-align:left;margin-bottom:16px}
+#galeri{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+#galeri img{width:100%;aspect-ratio:1;object-fit:cover;border:3px solid #6b1426}
+#potret{position:relative;width:100%;height:300px;margin-bottom:12px}
+#potret img{position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px;border-radius:50%;object-fit:cover;background:#f7a8bd}
+#potret span{position:absolute;transform:translate(-50%,-50%);animation:naik 2s infinite}
+#fotoMusik{width:100%;height:145px;object-fit:cover;border:4px solid white;border-radius:12px;box-shadow:0 4px 12px #63334b33;margin:10px 0}
+#playlist{display:grid;gap:9px;text-align:left;margin:12px 0}
+.track{display:grid;grid-template-columns:52px minmax(0,1fr) 36px;align-items:center;gap:10px;background:#fff1f6;border:1px solid #e8bfd0;border-radius:11px;padding:7px}
+.track img{width:52px;height:52px;object-fit:cover;border-radius:7px;background:#e8c6d3}
+.track strong{display:block;font:14px "Courier Prime",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track small{display:block;font:12px "Courier Prime",monospace;color:#956579;margin-top:4px}
+.track button{font-size:22px;color:#a34f75}
+.track.aktif{background:#f7dce8;border-color:#bd7795}
+#playerAudio{width:100%;accent-color:#a65375;margin:5px 0 12px}
+#tiup{font-size:58px;display:block;margin:8px auto 0;filter:drop-shadow(0 4px 0 #e4a9c0);animation:naik 1.5s infinite}
+#fotoKejutan{display:none;width:100%;max-height:250px;object-fit:cover;border:4px solid white;border-radius:12px;margin:12px 0;box-shadow:0 4px 12px #63334b33}
+@media(max-width:380px){#ikon{gap:14px}#ikon button{font-size:54px}.jendela{padding:15px}#potret{height:260px}}
+</style>
+</head>
+<body>
+<section class="layar aktif"><button id="amplop" aria-label="Buka amplop">💌</button><p>ketuk amplopnya</p></section>
+
+<section class="layar">
+  <div class="jendela" id="kotak"><div style="font-size:70px">🎂</div><p id="tanya" style="margin:12px 0 18px"></p>
+  <button class="tombol" id="ok">OK</button> <button class="tombol" id="no">No</button></div>
+</section>
+
+<section class="layar"><div class="jendela"><div id="bar"><div id="isi"></div></div><p>memuat kejutan…</p></div></section>
+
+<section class="layar" id="taman">
+  <div class="pohon" style="left:-10px"></div><div class="pohon" style="left:60px;height:140px;background:#9a5ca8"></div>
+  <div class="pohon" style="right:-10px;background:#9a5ca8"></div><div class="pohon" style="right:60px;height:140px"></div>
+  <div id="ikon">
+    <button data-buka="lagu">💿<span>lagu</span></button><button data-buka="album">📷<span>foto</span></button>
+    <button data-buka="kartu">✉️<span>surat</span></button><button data-buka="rahasia">❓<span>rahasia</span></button>
+  </div>
+</section>
+
+<dialog class="jendela" id="lagu">
+  <p style="font-size:25px">🎧 playlist buat kamu ♡</p>
+  <img id="fotoMusik" alt="Foto kenangan di halaman musik">
+  <p style="font:12px 'Courier Prime',monospace;color:#956579">our little soundtrack ✧</p>
+  <div id="playlist"></div>
+  <audio id="audio" controls></audio>
+  <form method="dialog" style="margin-top:12px"><button class="tombol">Tutup ♡</button></form>
+</dialog>
+<dialog class="jendela" id="album"><div id="galeri"></div><form method="dialog"><button class="tombol">Tutup</button></form></dialog>
+<dialog class="jendela" id="kartu"><p id="teks"></p><form method="dialog"><button class="tombol">Tutup</button></form></dialog>
+<dialog class="jendela" id="rahasia">
+  <div id="potret"><img id="utama" alt="Foto utama"><span style="left:50%;top:22%;font-size:54px">🥳</span><span style="left:30%;top:68%;font-size:46px">🎂</span><span style="left:70%;top:68%;font-size:46px">💐</span></div>
+  <p id="penutup" style="margin-bottom:10px"></p>
+  <p style="font-size:17px">ada satu kejutan lagi buat kamu 💗</p>
+  <button id="tiup" aria-label="Pencet kue untuk meniup lilin">🎂</button>
+  <p id="petunjukTiup" style="font-size:15px">pencet kuenya untuk tiup lilin ✨</p>
+  <img id="fotoKejutan" alt="Foto kejutan setelah meniup lilin">
+  <form method="dialog" style="margin-top:10px"><button class="tombol">Tutup ♡</button></form>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const layar = document.querySelectorAll(".layar");
+const ke = n => layar.forEach((l, i) => l.classList.toggle("aktif", i === n));
+$("tanya").textContent = DATA.tanya;
+$("penutup").textContent = DATA.penutup;
+$("utama").src = DATA.fotoRahasia || DATA.fotoUtama;
+$("fotoMusik").src = DATA.fotoMusik;
+$("fotoKejutan").src = DATA.fotoKejutan;
+
+const audio = $("audio");
+DATA.playlist.forEach((lagu, index) => {
+  const item = document.createElement("div");
+  item.className = "track";
+  const cover = document.createElement("img");
+  cover.src = lagu.cover;
+  cover.alt = "Cover " + lagu.judul;
+  const info = document.createElement("div");
+  const title = document.createElement("strong");
+  title.textContent = lagu.judul;
+  const artist = document.createElement("small");
+  artist.textContent = lagu.artis;
+  info.append(title, artist);
+  const play = document.createElement("button");
+  play.type = "button";
+  play.setAttribute("aria-label", "Putar " + lagu.judul);
+  play.textContent = "▶";
+  play.onclick = () => putarLagu(index);
+  item.append(cover, info, play);
+  $("playlist").appendChild(item);
+});
+function putarLagu(index) {
+  const lagu = DATA.playlist[index];
+  audio.src = lagu.file;
+  audio.loop = false;
+  audio.play().catch(() => {});
+  document.querySelectorAll(".track").forEach((item, i) => {
+    item.classList.toggle("aktif", i === index);
+    item.querySelector("button").textContent = i === index ? "♫" : "▶";
+  });
+}
+audio.addEventListener("ended", () => {
+  const aktif = [...document.querySelectorAll(".track")].findIndex(item => item.classList.contains("aktif"));
+  if (aktif >= 0 && aktif + 1 < DATA.playlist.length) putarLagu(aktif + 1);
+});
+DATA.foto.forEach(src => { const i = $("galeri").appendChild(new Image()); i.src = src; i.alt = src; });
+DATA.kata.forEach((k, i) => {
+  const s = $("potret").appendChild(document.createElement("span"));
+  const a = i / DATA.kata.length * 6.283 + .4;
+  s.textContent = k;
+  s.style.left = 50 + Math.cos(a) * 39 + "%";
+  s.style.top = 50 + Math.sin(a) * 45 + "%";
+});
+
+$("tiup").onclick = () => {
+  $("fotoKejutan").style.display = "block";
+  $("petunjukTiup").textContent = "yeayyy! ingat ga pas moment ini lucu ya kita💞";
+  $("tiup").textContent = "🕯️💨";
+  $("tiup").style.animation = "none";
+  $("tiup").disabled = true;
+};
+$("amplop").onclick = () => {
+  if (DATA.playlist.length) putarLagu(0);
+  for (let i = 0; i < 90; i++) {
+    const b = document.body.appendChild(document.createElement("span"));
+    b.className = "bunga"; b.textContent = ["🌸","🌺","🌼","🌷","🌹"][i % 5];
+    b.style.cssText = `left:${Math.random()*110-12}vw;top:${Math.random()*105-8}vh;animation-delay:${Math.random()*.6}s`;
+    setTimeout(() => b.remove(), 3200);
+  }
+  setTimeout(() => ke(1), 1500);
+};
+let tolak = 0;
+$("no").onclick = () => {
+  $("tanya").textContent = DATA.jawabTidak[tolak++ % DATA.jawabTidak.length];
+  const n = Math.min(tolak, 3);
+  $("kotak").style.boxShadow = Array.from({length: n}, (_, i) => `${-(i+1)*9}px ${-(i+1)*9}px 0 #6b1426`).join();
+  $("ok").style.fontSize = 20 + n * 6 + "px";
+};
+$("ok").onclick = () => {
+  ke(2);
+  setTimeout(() => $("isi").style.width = "100%", 100);
+  setTimeout(() => {
+    ke(3);
+    for (let i = 0; i < 6; i++) {
+      const b = $("taman").appendChild(document.createElement("span"));
+      b.className = "balon"; b.textContent = "🎈";
+      b.style.cssText = `left:${i*17+3}%;animation-delay:${i*1.3}s`;
+    }
+  }, 2400);
+};
+let ketik;
+document.querySelectorAll("[data-buka]").forEach(t => t.onclick = () => {
+  $(t.dataset.buka).showModal();
+  if (t.dataset.buka !== "kartu") return;
+  clearInterval(ketik);
+  let i = 0;
+  ketik = setInterval(() => {
+    $("teks").textContent = DATA.surat.slice(0, ++i);
+    if (i >= DATA.surat.length) clearInterval(ketik);
+  }, 40);
+});
+</script>
+</body>
+</html>
